@@ -7,6 +7,11 @@ plays in a separate output window you can put full screen on a projector or seco
 ![YouMix main window](docs/screenshot.png)
 
 > **Status:** personal project / working prototype. Built with SwiftUI + AppKit, no third-party dependencies.
+> Some features are still to come: see [Not yet implemented](#not-yet-implemented).
+
+> **No controller? No problem.** The DJC.4 is optional. Every deck and mixer control works with the Mac's
+> mouse or trackpad (plus a few keyboard shortcuts), so you can use YouMix as a full on-screen video mixer.
+> See [Mouse & keyboard control](#mouse--keyboard-control).
 
 ---
 
@@ -17,10 +22,12 @@ plays in a separate output window you can put full screen on a projector or seco
 - [Quick start](#quick-start)
 - [YouTube API setup](#youtube-api-setup)
 - [Using it](#using-it)
+  - [Mouse & keyboard control](#mouse--keyboard-control)
 - [Stanton DJC.4 MIDI map](#stanton-djc4-midi-map)
 - [How it works](#how-it-works)
 - [Project layout](#project-layout)
 - [Development](#development)
+- [Not yet implemented](#not-yet-implemented)
 - [Known limitations](#known-limitations)
 - [Privacy & security](#privacy--security)
 - [Disclaimer](#disclaimer)
@@ -56,8 +63,9 @@ plays in a separate output window you can put full screen on a projector or seco
 - Separate output window, windowed or full screen on any display, plus a one-key standby (black)
 - YouTube's own player UI (title bar, play/pause flashes, spinner, captions) is hidden so only the picture shows
 
-**Controller**
+**Controller (optional)**
 - Plug-and-play Stanton DJC.4 support over CoreMIDI, with LED and VU-meter feedback
+- Not required: the whole mixer can be driven with the mouse or trackpad
 
 ---
 
@@ -126,6 +134,28 @@ at midnight Pacific time.
 ---
 
 ## Using it
+
+### Mouse & keyboard control
+
+YouMix doesn't need the DJC.4. With no controller connected, the top bar shows *DJC-4 not connected* and
+everything is driven on screen:
+
+| Control | Mouse / trackpad |
+|---|---|
+| **Knobs** (gain, EQ, FX amount, master) | Drag up or down; double-click to reset |
+| **Channel faders** | Drag the fader cap, or click anywhere on the track |
+| **Crossfader** | Drag, or click a point on the track; double-click to centre |
+| **Timeline** | Click or drag to seek |
+| **Deck preview** | Click to play / pause |
+| **PLAY, CUE, loop IN / OUT, ÷ / ×** | Click |
+| **Hot cues** | Click to set or jump; shift-click to clear |
+| **Video FX** | Click the effect name to choose one, click ON/OFF to toggle, drag AMT for the amount |
+| **Transition** | Pick Crossfade / Dip to black / Cut from the menu; click *Curve* to switch smooth / sharp |
+| **Headphone cue, stingers** | Click CUE A / CUE B, Horn / Logo / Clap |
+| **Search results** | Click to select, then Load A / Load B; or drag onto a deck's Up next |
+| **Up next** | Drag rows to reorder or move them to the other deck; hover a row for play-now and remove |
+
+Keyboard shortcuts:
 
 | Action | Mouse / keyboard |
 |---|---|
@@ -289,20 +319,39 @@ Notes:
 - `@Observable` classes declare one stored property per line (comma-separated declarations break the macro).
 - `ImageRenderer` doesn't draw menus, text fields or scroll views, so for real screenshots use
   `screencapture -l <windowID>`.
-- There's no test target yet.
+
+---
+
+## Not yet implemented
+
+These are visible in the interface but aren't functional yet, or exist only on the controller:
+
+| Feature | Current state |
+|---|---|
+| **EQ (High / Mid / Low)** | Knobs move but don't change the sound: the YouTube embed doesn't expose its audio stream. The planned route is capturing each player's audio (e.g. Core Audio process taps) and processing it natively. |
+| **Headphone cue (PFL)** | CUE A / CUE B buttons toggle, but there's no separate headphone audio route yet. |
+| **Level meters** | Deck and master meters (and the DJC.4 VU LEDs) are simulated from the fader and play state, not measured from real audio. |
+| **Record** | The *Record (v2)* button is disabled; recording the output is planned for v2. |
+| **Library tab** | The *Library* tab in the top bar is a placeholder; playlists currently live in the search panel's *Playlists* tab. |
+| **Custom stingers** | The **+** stinger slot is a placeholder; Horn, Logo and Clap are fixed. |
+| **Kill switches** | High / Mid / Low kills work from the DJC.4 only; there's no on-screen kill button yet. |
+| **Jog wheel nudge** | Controller only; there's no on-screen jog. |
+| **Settings** | Only the YouTube settings (API key, Google sign-in, quota) exist; general, controller, output and video settings aren't built yet. |
+| **Other controllers / MIDI learn** | Only the Stanton DJC.4 is mapped, and the mapping is fixed in code (`Engine.handleMIDI`). |
+| **Remappable shortcuts** | Keyboard shortcuts are fixed. |
+| **Tests** | There's no test target yet. |
 
 ---
 
 ## Known limitations
 
-- **Audio processing.** The YouTube embed doesn't expose its audio stream, so the **EQ knobs, headphone cue
-  (PFL) and meters are visual only**. Gain, kills (all three bands), channel faders and master do change the
-  level, through the player's volume.
+- **Audio processing.** The YouTube embed doesn't expose its audio stream, so all level changes go through
+  the player's volume: gain, kills (all three bands together), channel faders, crossfader and master work;
+  EQ, headphone cue and meters don't yet (see above).
 - **Embeddable videos only.** Videos whose owners disable embedding can't be played; search filters them out.
 - **Quota.** About 100 searches a day on the default Data API quota.
 - **YouTube changes.** Hiding the player UI relies on YouTube's internal class names. If an icon reappears
   after a YouTube update, the selector list in `YTPlayer.hideOverlaysJS` needs updating.
-- **Record** in the top bar is a placeholder for a later version.
 
 ---
 
