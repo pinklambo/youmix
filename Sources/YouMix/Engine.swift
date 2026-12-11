@@ -196,7 +196,7 @@ enum Transition: String, CaseIterable, Identifiable {
         }
     }
 
-    // MARK: MIDI (Stanton DJC.4 map — see ../djc4.html)
+    // MARK: MIDI (Stanton DJC.4 map — see "Stanton DJC.4 MIDI map" in README.md)
 
     private func handleMIDI(_ status: UInt8, _ d1: UInt8, _ d2: UInt8) {
         let kind = status >> 4, ch = Int(status & 0x0F)

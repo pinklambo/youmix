@@ -196,7 +196,7 @@ struct SearchPanel: View {
 
 // MARK: - Cards
 
-/// YouTube-style video result (Figma component "Result card").
+/// YouTube-style video result card.
 struct ResultCard: View {
     let item: VideoItem
     let selected: Bool

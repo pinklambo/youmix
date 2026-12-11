@@ -11,7 +11,7 @@ final class WeakScriptHandler: NSObject, WKScriptMessageHandler {
 }
 
 /// One official YouTube IFrame player in a native WKWebView. It lives in the output window;
-/// the main window shows snapshots of it (see FINDINGS.md in YouMixSpike).
+/// the main window shows snapshots of it (see "How it works" in README.md).
 final class YTPlayer: NSObject, WKNavigationDelegate {
     let webView: WKWebView
     private(set) var ready = false

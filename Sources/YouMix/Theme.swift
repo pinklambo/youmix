@@ -10,7 +10,7 @@ extension Color {
     }
 }
 
-/// Hi-fi dark tokens from the Figma "Theme" collection (Hi-fi dark mode).
+/// Dark theme colour tokens (from the YouMix design file, hi-fi dark mode).
 enum Theme {
     static let canvas = Color(hex: 0x0B0C0F)
     static let surface = Color(hex: 0x14161B)
@@ -122,7 +122,7 @@ struct DSButtonStyle: ButtonStyle {
     }
 }
 
-/// Small on/off switch matching the Figma toggle.
+/// Small on/off switch matching the design toggle.
 struct DSToggle: View {
     @Binding var isOn: Bool
     var accent: Color = Theme.accentA
